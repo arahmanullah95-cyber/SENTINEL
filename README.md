@@ -194,7 +194,7 @@ python -m pytest -q
 
 The previous local baseline reported **7 passing tests**. This branch adds a focused ChromaDB path test; rerun the full suite locally after pulling the branch to confirm the updated test count. These tests do not cover every ingestion, retrieval or generation scenario.
 
-The RAG evaluation scripts use the indexed evaluation corpus and local Ollama model; they are separate from the fast automated unit-test suite.
+`rag_eval.py` runs answer-generation checks against the indexed evaluation corpus and requires the local Ollama service. `retrieval_eval.py` evaluates retrieval and writes a CSV report. Both are separate from the fast automated unit-test suite.
 
 ## Current limitations
 
