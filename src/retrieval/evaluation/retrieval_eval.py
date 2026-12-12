@@ -1,9 +1,10 @@
-
 import csv
 from pathlib import Path
 
 from src.retrieval.search import search_documents
 
+
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
 TEST_CASES = [
     {
@@ -70,7 +71,7 @@ def evaluate_retrieval(top_k=3):
 
     score = hits / len(TEST_CASES)
 
-    report_path = Path("data/processed/retrieval_evaluation.csv")
+    report_path = PROJECT_ROOT / "data" / "processed" / "retrieval_evaluation.csv"
     report_path.parent.mkdir(parents=True, exist_ok=True)
 
     fieldnames = [
