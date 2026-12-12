@@ -173,6 +173,8 @@ Answers are based on the retrieved document context. Users should inspect the ci
 - Generated evaluation output is written under `data/processed/`.
 - The local inference client communicates with the Ollama service on the same machine by default.
 - The repository's ignore rules exclude local document data, processed database/output data, virtual environments and common local configuration files.
+- ChromaDB and retrieval-evaluation output paths are resolved relative to the repository, so launching from another working directory does not create a second project database.
+- Existing databases created outside the repository's data/processed/chroma_db directory are not migrated automatically; move the database files into that location before using this version if necessary.
 
 Do not commit confidential reports, personal data, API keys, credentials, local vector database files or other sensitive material.
 
@@ -182,7 +184,7 @@ The repository includes:
 
 - Retrieval evaluation utilities with expected-page checks and Hit@k reporting.
 - RAG evaluation utilities for retrieval relevance, source validity, answer completeness and abstention behaviour.
-- Automated tests for the sentence-aware chunker.
+- Automated tests for the sentence-aware chunker and repository-relative ChromaDB path.
 
 Run automated tests from the project root:
 
@@ -190,7 +192,7 @@ Run automated tests from the project root:
 python -m pytest -q
 ```
 
-The project's local validation during development reported **7 passing tests**. This is a result from the development environment, not a claim that every possible ingestion, retrieval or generation scenario has been tested.
+The previous local baseline reported **7 passing tests**. This branch adds a focused ChromaDB path test; rerun the full suite locally after pulling the branch to confirm the updated test count. These tests do not cover every ingestion, retrieval or generation scenario.
 
 The RAG evaluation scripts use the indexed evaluation corpus and local Ollama model; they are separate from the fast automated unit-test suite.
 
