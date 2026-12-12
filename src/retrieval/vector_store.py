@@ -1,18 +1,22 @@
+from pathlib import Path
 
 import chromadb
 
 
-DB_PATH = "data/processed/chroma_db"
+# Resolve storage relative to the repository, not the process working directory.
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+DB_PATH = PROJECT_ROOT / "data" / "processed" / "chroma_db"
 COLLECTION_NAME = "sentinel_documents"
 
 
 def get_collection():
     """Create or open the persistent document collection."""
-    client = chromadb.PersistentClient(path=DB_PATH)
+    DB_PATH.mkdir(parents=True, exist_ok=True)
+    client = chromadb.PersistentClient(path=str(DB_PATH))
 
     collection = client.get_or_create_collection(
         name=COLLECTION_NAME,
-        metadata={"hnsw:space": "cosine"}
+        metadata={"hnsw:space": "cosine"},
     )
 
     return collection
@@ -33,5 +37,5 @@ def add_documents(collection, records, embeddings):
                 "page_number": record.get("page_number", 0),
             }
             for record in records
-        ]
+        ],
     )
